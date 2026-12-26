@@ -9,10 +9,9 @@
 | [胎记](https://github.com/Kawakami-Tomie/fanfic-backup/tree/work/胎记) | [合稿](./作品/胎记/胎记.md) · [第一章　聚光灯](./作品/胎记/Chapter1-聚光灯.md) · [第二章　糖纸](./作品/胎记/Chapter2-糖纸.md) |
 | [脐带](https://github.com/Kawakami-Tomie/fanfic-backup/tree/work/脐带) | [第一章](./作品/脐带/【伊童】脐带.md) · [第一章 · 修订稿](./作品/脐带/【伊童】脐带（修.md) · [第二章](./作品/脐带/【伊童】脐带%2003.md) |
 | [学姐放学别走](https://github.com/Kawakami-Tomie/fanfic-backup/tree/work/学姐放学别走) | [稿本一 · 第 1 至 2 章](./作品/学姐放学别走/pp%20学姐放学别走.md) · [稿本二 · 第 1 至 4 章](./作品/学姐放学别走/pp%20学姐放学别走1.md) |
-| [下旋河流](https://github.com/Kawakami-Tomie/fanfic-backup/tree/work/下旋河流) | [阅读全文](./作品/师弟为何这样看着我/下旋河流.md) |
 | [坏孩子](https://github.com/Kawakami-Tomie/fanfic-backup/tree/work/坏孩子) | [阅读全文](./作品/师弟为何这样看着我/坏孩子.md) |
 | [无人无辜](https://github.com/Kawakami-Tomie/fanfic-backup/tree/work/无人无辜) | [阅读全文](./作品/师弟为何这样看着我/无人无辜.md) |
-| [教资](https://github.com/Kawakami-Tomie/fanfic-backup/tree/work/教资) | [第 1 至 2 章](./作品/师弟为何这样看着我/教资.md) · [第 3 章](./作品/师弟为何这样看着我/教资%20chap3.md) |
+| [教资](https://github.com/Kawakami-Tomie/fanfic-backup/tree/work/教资) | [第 1 至 2 章](./作品/师弟为何这样看着我/教资.md) · [第 3 章](./作品/师弟为何这样看着我/教资%20chap3.md) · [第 4 章 · 下旋河流](./作品/师弟为何这样看着我/下旋河流.md) |
 | [短打](https://github.com/Kawakami-Tomie/fanfic-backup/tree/work/短打) | [阅读全文](./作品/短打/短打.md) |
 
 ## 捡手机与图文
