@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <title>后妈康荔</title>
+  <style>
+    /* 基础样式重置 */
+    #workskin body {
+      font-family: Arial, sans-serif;
+      background: #f8f8f8;
+    }
+
+    #workskin .forum-container p {
+      display: block;
+      margin: 0;
+      padding: 0;
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      text-decoration: none;
+      line-height: normal;
+      letter-spacing: normal;
+    }
+
+    #workskin .forum-container {
+      max-width: 500px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      color: rgb(24, 24, 24);
+    }
+
+    #workskin .group-info {
+      display: flex;
+      align-items: flex-start;
+      padding: 12px;
+      text-align: left;
+      width: 100%;
+      justify-content: space-between;
+    }
+
+    #workskin .leftarrow {
+      transform: translateY(11px) rotate(135deg);
+      margin-left: 10px;
+      margin-right: 8px;
+      cursor: pointer;
+      border: solid black;
+      border-width: 0 3px 3px 0;
+      display: inline-block;
+      padding: 3px;
+    }
+
+    #workskin .downarrow {
+      transform: rotate(45deg)translateY(-3px);
+      margin-left: 5px;
+      margin-right: 8px;
+      cursor: pointer;
+      border: solid black;
+      border-width: 0 3px 3px 0;
+      display: inline-block;
+      padding: 3px;
+
+      height: 6px;
+
+      width: 6px;
+    }
+
+    #workskin .follow-button {
+      transform: translateX(-30px)translateY(5px);
+      border: 1px solid #ff4757;
+      color: #ff4757;
+      padding: 4px 20px;
+      border-radius: 15px;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-left: auto;
+    }
+
+    #workskin .author-icon {
+      width: 32px;
+      height: 32px;
+
+      min-width: 32px;
+      min-height: 32px;
+      border-radius: 50%;
+    }
+
+    #workskin .reply-author-icon {
+      width: 24px;
+      height: 24px;
+
+      min-width: 24px;
+      min-height: 24px;
+      border-radius: 50%;
+    }
+
+    #workskin .top-author-name {
+      transform: translateY(5px);
+      margin-left: 8px;
+      font-size: 14px;
+      color: rgb(37, 36, 36);
+    }
+
+    #workskin .post-image {
+      width: 100%;
+    }
+
+    #workskin .post {
+      padding-bottom: 15px;
+      margin-bottom: 15px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      width: fit-content;
+    }
+
+    #workskin .post-author {
+      display: flex;
+      align-items: left;
+      justify-content: left;
+      margin-bottom: 10px;
+      padding: 15px;
+      padding-bottom: 0px;
+    }
+
+    #workskin .post-content {
+      padding-top: 10px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid #eee;
+    }
+
+    #workskin .post-title {
+      font-size: 18px;
+      font-weight: bold;
+      padding: 15px;
+    }
+
+    #workskin .post-body {
+      padding-left: 15px;
+      padding-right: 15px;
+      font-size: 14px;
+    }
+
+    #workskin .top-post-date {
+      font-size: 12px;
+      margin-top: 15px;
+      padding-left: 15px;
+      padding-right: 15px;
+      color: rgb(137, 137, 137);
+    }
+
+    #workskin .post-actions {
+      width: 100%;
+      padding: 10px 20px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    #workskin .author-details {
+      margin-left: 8px;
+    }
+
+    #workskin .author-name {
+      transform: translateY(-2px);
+      font-size: 13px;
+      color: grey;
+    }
+
+    #workskin .post-date {
+      font-size: 10px;
+      margin-top: 5px;
+      color: grey;
+    }
+
+    #workskin .post-comment {
+      margin-top: 0px;
+    }
+
+    #workskin .comments {
+      margin-top: 0px;
+      padding-top: 0px;
+      transform: translateY(-30px);
+    }
+
+    #workskin .comment-text {
+      font-size: 13px;
+      color: rgb(37, 36, 36);
+    }
+
+    #workskin .comment-text-folded {
+      color: #aaa;
+    }
+
+    #workskin .author-tag {
+      transform: translateY(-1px);
+      font-size: 8px;
+      background: #ff475634;
+      color: #ff4757;
+      padding: 2px 4px;
+      border-radius: 8px;
+      margin-left: 4px;
+      display: inline-block;
+    }
+
+    #workskin .bluetext {
+      color: #032d5a;
+      cursor: pointer;
+    }
+
+    #workskin .expand-text {
+      color: #032d5a;
+      font-size: 12px;
+      cursor: pointer;
+      margin-left: 40px;
+      position: relative;
+    }
+
+    #workskin .expand-text::before {
+      content: '';
+      position: absolute;
+      left: -25px;
+      top: 50%;
+      width: 15px;
+      height: 0.5px;
+      background: #acacac;
+      transform: translateY(-50%);
+    }
+
+    #workskin .post-reply {
+      margin-left: 40px;
+    }
+
+    #workskin details>summary {
+      list-style: none;
+    }
+
+    #workskin details>summary::-webkit-details-marker {
+      display: none;
+    }
+
+    #workskin details[open]>summary {
+      display: none;
+    }
+  </style>
+</head>
+
+<body id="workskin">
+  <div class="forum-container">
+   
+      <div class="group-info">
+        <div class="leftarrow"></div>
+        <!-- <img src="https://i.imgur.com/TDlAoxR.png" alt="Group Icon" class="author-icon" /> -->
+        <div class="top-author-name">作者昵称作者昵称作者昵称</div>
+        <!-- <div class="follow-button">关注</div> -->
+      </div>
+  
+    <div class="post">
+
+      <div class="post-content">
+        <img class="post-image" src="https://i.imgur.com/XU0ThMu.png" />
+        <div class="post-title">这是帖子的标题</div>
+        <div class="post-body">
+          这是帖子的内容。可以随便写多长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长。
+          这是帖子的内容。
+          这是帖子的内容。
+          这是帖子的内容。
+          这是帖子的内容。
+          这是帖子的内容。
+          这是帖子的内容。
+          这是帖子的内容。
+          这是帖子的内容。
+        </div>
+        <div class="top-post-date">编辑于 06-27 韩国</div>
+
+
+      </div>
+      <div class="post-actions">
+        共 12 条评论 <span class="downarrow"></span>
+      </div>
+    </div>
+    <div class="comments">
+      <div class="post-comment">
+
+        <div class="post-author">
+          <img src="https://archive.org/download/motherzkl/1.jpg" alt="Author" class="author-icon" />
+          <div class="author-details">
+            <div class="author-name">我是作者 <span class="author-tag">作者</span></div>
+            <div class="comment-text">
+              这是评论的内容。 img src = 之后是头像的链接，可以修改
+            </div>
+            <div class="post-date">3天前 02:24 韩国 <span class="bluetext">回复</span></div>
+          </div>
+        </div>
+
+      </div>
+      <div class="post-comment">
+
+        <div class="post-author">
+          <img src="https://i.imgur.com/oRytAO7.png" alt="Author" class="author-icon" />
+          <div class="author-details">
+            <div class="author-name">评论者昵称</div>
+            <div class="comment-text">
+              这是评论的内容。 img src = 之后是头像的链接，可以修改
+            </div>
+            <div class="post-date">3天前 02:24 韩国 <span class="bluetext">回复</span></div>
+          </div>
+        </div>
+        <div class="post-reply">
+          <div class="post-author">
+            <img src="https://i.imgur.com/oRytAO7.png" alt="Author" class="reply-author-icon" />
+            <div class="author-details">
+              <div class="author-name">回复者昵称</div>
+              <div class="comment-text">
+                回复的内容，如果要添加更多回复就在 post-reply 里继续添加更多 post-author
+              </div>
+              <div class="post-date">2天前 02:24 韩国 <span class="bluetext">回复</span></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div class="post-comment">
+
+        <div class="post-author">
+          <img src="https://i.imgur.com/oRytAO7.png" alt="Author" class="author-icon" />
+          <div class="author-details">
+            <div class="author-name">另一个momo</div>
+            <div class="comment-text">
+              随便说点啥，这层楼展示的是评论回复展开功能
+            </div>
+            <div class="post-date">3天前 02:24 韩国 <span class="bluetext">回复</span></div>
+          </div>
+        </div>
+        <div class="post-reply">
+          <div class="post-author">
+            <img src="https://i.imgur.com/oRytAO7.png" alt="Author" class="reply-author-icon" />
+            <div class="author-details">
+              <div class="author-name">另一个回复的momo</div>
+              <div class="comment-text">
+                回复的内容
+              </div>
+              <div class="post-date">2天前 02:24 韩国 <span class="bluetext">回复</span></div>
+            </div>
+
+          </div>
+          <details>
+            <summary><span class="expand-text">展开2条回复</span></summary>
+            <div class="post-author">
+              <img src="https://i.imgur.com/oRytAO7.png" alt="Author" class="reply-author-icon" />
+              <div class="author-details">
+                <div class="author-name">momo 2号</div>
+                <div class="comment-text">
+                  被展开内容1
+                </div>
+                <div class="post-date">1天前 02:24 韩国 <span class="bluetext">回复</span></div>
+
+
+              </div>
+            </div>
+            <div class="post-author">
+              <img src="https://i.imgur.com/oRytAO7.png" alt="Author" class="reply-author-icon" />
+              <div class="author-details">
+                <div class="author-name">momo 3号</div>
+                <div class="comment-text">
+                  被展开内容2，展开后展开按钮就会消失啦
+                </div>
+                <div class="post-date">1天前 02:24 韩国 <span class="bluetext">回复</span></div>
+
+
+              </div>
+            </div>
+
+          </details>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</body>
+
+</html>

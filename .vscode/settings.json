@@ -1,0 +1,9 @@
+{
+    "[markdown]": {
+        "editor.wordWrap": "on",
+        "editor.lineNumbers": "off",
+        "editor.minimap.enabled": false,
+        "editor.lineHeight": 30,
+        "editor.wrappingIndent": "none"
+    }
+}

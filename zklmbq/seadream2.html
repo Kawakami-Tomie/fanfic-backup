@@ -1,0 +1,2365 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <title>聊天界面</title>
+  <style>
+    /* 基础样式重置 */
+    #workskin body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif, "PingFang SC";
+      background: #f8f8f8;
+      color: #181818;
+    }
+
+    #workskin p {
+      margin: 0;
+      padding: 0;
+      line-height: 1.5;
+    }
+
+    #workskin .phone-container {
+      width: 310px;
+      height: 660px;
+      margin: 30px auto;
+      background: #fff;
+      border: 1px solid #cccccc;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      overflow: hidden;
+    }
+
+    #workskin .phone-screen {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    #workskin .group-info {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      background-color: #fff;
+      padding: 12px 16px;
+      border-bottom: 1px solid #dcdcdc;
+    }
+
+    #workskin .group-info-left {
+      display: flex;
+      align-items: center;
+    }
+
+    #workskin .leftarrow {
+      transform: rotate(135deg);
+      cursor: pointer;
+      border: solid black;
+      border-width: 0 3px 3px 0;
+      display: inline-block;
+      padding: 3px;
+      margin-right: 13px;
+    }
+
+    #workskin .author-icon {
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      margin-right: 13px;
+    }
+
+    #workskin .top-author-name {
+      font-size: 16px;
+      font-weight: 600;
+      color: #252424;
+      margin-right: 13px;
+    }
+
+    #workskin .top-icon {
+      width: 20px;
+      height: 20px;
+    }
+
+    #workskin .scrollable-content {
+      overflow-y: auto;
+      padding: 10px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      background-color: #fff;
+    }
+
+    #workskin .date-separator {
+      align-self: center;
+      font-size: 13px;
+      font-weight: 550;
+      color: #252424;
+      margin-top: 15px;
+      margin-bottom: 6px;
+    }
+
+    #workskin .message {
+      max-width: 75%;
+      font-size: 14px;
+      line-height: 1.4;
+      position: relative;
+      margin-bottom: 8px;
+    }
+
+    #workskin .message.other {
+      background-color: #F0F2F5;
+      color: #252424;
+      align-self: flex-start;
+      border-radius: 20px;
+      border-bottom-left-radius: 5px;
+      padding: 10px 15px;
+    }
+
+    #workskin .message.mine {
+      background-color: #0095FF;
+      color: white;
+      align-self: flex-end;
+      border-radius: 20px;
+      border-bottom-right-radius: 5px;
+      padding: 10px 15px;
+    }
+
+    #workskin .message.other-quoteother {
+      background-color: white;
+      color: #757575;
+      align-self: flex-start;
+      border: 1px solid #eee;
+      padding: 8px;
+      border-radius: 10px;
+    }
+
+    #workskin .message.mine-quoteother {
+      background-color: white;
+      color: #757575;
+      align-self: flex-end;
+      border: 1px solid #eee;
+      padding: 8px;
+      border-radius: 10px;
+      max-width: 38%;
+    }
+
+    #workskin .quote-header {
+      font-size: 12px;
+      color: #999;
+      margin-bottom: 5px;
+    }
+
+    #workskin .mineimage {
+      width: 100%;
+      margin: 0px 0;
+      align-self: flex-end;
+      display: flex;
+      justify-content: center;
+      margin-top: 5px;
+      margin-bottom: 0;
+    }
+
+    #workskin .mineimage img {
+      max-width: 100%;
+      height: auto;
+      border: none;
+      border-radius: 10px;
+    }
+
+    #workskin .message.mine-image {
+      width: 56%;
+      margin: 0px 0;
+      align-self: flex-end;
+      display: flex;
+      justify-content: center;
+      margin-bottom: 2px;
+    }
+
+    #workskin .message.mine-image img {
+      max-width: 100%;
+      height: auto;
+      border: none;
+      border-radius: 20px;
+    }
+
+    #workskin .message.other-image {
+      width: 56%;
+      margin: 0px 0;
+      align-self: flex-start;
+      display: flex;
+      justify-content: center;
+      margin-bottom: 2px;
+    }
+
+    #workskin .message.other-image img {
+      max-width: 100%;
+      height: auto;
+      border: none;
+      border-radius: 20px;
+    }
+
+    #workskin .time {
+      font-size: 12px;
+      color: #ccc;
+      margin-top: 5px;
+      text-align: right;
+    }
+
+    #workskin .forum-container {
+      width: 310px;
+      height: 660px;
+      margin: 30px auto;
+      background: #fff;
+      border: 1px solid #cccccc;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      overflow: hidden;
+    }
+
+    #workskin .twi-screen {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    #workskin .twi-scrollable-content {
+      flex-grow: 1;
+      overflow-y: auto;
+      padding: 10px 10px;
+      display: flex;
+      flex-direction: column;
+      background-color: #ffffff;
+    }
+
+    #workskin .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(to right, #333, #999);
+      color: #fff;
+      padding: 10px 15px;
+      box-sizing: border-box;
+    }
+
+    #workskin .back-btn {
+      background-color: #333;
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 35px;
+      height: 35px;
+      font-size: 28px;
+      cursor: pointer;
+    }
+
+    #workskin .middle-section {
+      text-align: center;
+    }
+
+    #workskin .title {
+      font-size: 22px;
+      margin: 0;
+    }
+
+    #workskin .post-count {
+      font-size: 14px;
+      margin: 5px 0 0 0;
+      opacity: 0.8;
+    }
+
+    #workskin .follow-btn {
+      background-color: #fff;
+      color: #000;
+      border: none;
+      border-radius: 20px;
+      padding: 7px 18px;
+      font-size: 16px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    #workskin .tab-bar {
+      display: flex;
+      justify-content: space-around;
+      padding: 12px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    #workskin .active-tab {
+      color: #000;
+      font-size: 16px;
+      font-weight: bold;
+      border: none;
+      background: none;
+      cursor: pointer;
+    }
+
+    #workskin .inactive-tab {
+      color: #666;
+      font-size: 16px;
+      border: none;
+      background: none;
+      cursor: pointer;
+    }
+
+    #workskin .user-info {
+      display: flex;
+      align-items: center;
+      margin: 10px 0;
+    }
+
+    #workskin .avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      margin-right: 10px;
+    }
+
+    #workskin .user-name {
+      font-weight: bold;
+      font-size: 16px;
+    }
+
+    #workskin .user-handle {
+      color: #657786;
+      font-size: 14px;
+      margin-top: 2px;
+    }
+
+    #workskin .post-text {
+      font-size: 16px;
+      line-height: 1.5;
+      margin-bottom: 10px;
+    }
+
+    #workskin .post-image {
+      max-width: 100%;
+      border-radius: 12px;
+      margin-bottom: 10px;
+    }
+
+    #workskin .post-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #657786;
+      font-size: 14px;
+    }
+
+    #workskin .interaction-container {
+      width: 290px;
+      margin: 20px auto;
+      padding: 10px 0;
+      border-top: 1px solid #eee;
+      border-bottom: 1px solid #eee;
+    }
+
+    #workskin .interaction-data {
+      display: flex;
+      align-items: center;
+    }
+
+    #workskin .interaction-item {
+      margin-right: 12px;
+      flex-direction: row;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    #workskin .number {
+      font-weight: bold;
+      color: #222;
+    }
+
+    #workskin .texts {
+      color: #666;
+    }
+
+    #workskin .comments {
+      margin-top: 0;
+    }
+
+    #workskin .comment-divider {
+      height: 1px;
+      background-color: #eee;
+      margin: 20px 0px;
+      width: 290px;
+      margin-left: 0px;
+    }
+
+    #workskin .comment {
+      display: flex;
+      margin-bottom: 15px;
+      padding-bottom: 0px;
+      position: relative;
+      border: none !important;
+      box-shadow: none !important;
+      background-color: transparent !important;
+    }
+
+    #workskin .comment-image {
+      max-width: 83%;
+      border-radius: 12px;
+      margin-bottom: 0;
+      align-self: flex-end;
+      margin-left: auto;
+      display: block;
+    }
+
+    #workskin .comment-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      margin-right: 10px;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    #workskin .comment-content {
+      flex-grow: 1;
+      align-self: flex-end;
+      margin-left: auto;
+      display: block;
+      max-width: 83%;
+    }
+
+    #workskin .comment-header {
+      margin-bottom: 5px;
+    }
+
+    #workskin .comment-name {
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    #workskin .comment-handle {
+      color: #657786;
+      font-size: 14px;
+    }
+
+    #workskin .comment-time {
+      color: #657786;
+      font-size: 12px;
+      margin-left: 5px;
+    }
+
+    #workskin .comment-reply-line {
+      font-size: 12px;
+      color: #657786;
+      margin-bottom: 5px;
+    }
+
+    #workskin .comment-reply-line a {
+      color: #1da1f2;
+      text-decoration: none;
+    }
+
+    #workskin .comment-text {
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    #workskin .Kt-container {
+      width: 310px;
+      height: 660px;
+      margin: 30px auto;
+      border-radius: 12px;
+      border: 1px solid #c4c4c4;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      overflow: hidden;
+    }
+
+    #workskin .Kt-screen {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    #workskin .ktTopBar {
+      height: 54px;
+      background: #f7f7f7;
+      border-bottom: 1px solid #d4d4d4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    #workskin .ktTopBar .ktTitle {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    /* Scroll Area */
+    #workskin .ktScrollZone {
+      height: 606px;
+      overflow-y: auto;
+      padding: 2px 10px;
+      background: #A9C3D9;
+      display: flex;
+      flex-direction: column;
+
+
+      padding: 10px;
+      flex-grow: 1;
+
+
+    }
+
+    #workskin .AllImageZone {
+      height: 606px;
+      overflow-y: auto;
+      padding: 0px 0px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+
+
+      padding: 0px;
+      flex-grow: 1;
+
+
+    }
+
+    /* Timestamp */
+    #workskin .ktTimeStamp {
+      align-self: center;
+      font-size: 10px;
+      color: #6a6a6a;
+      padding: 4px 7px;
+      background: rgba(0, 0, 0, 0.1);
+      border-radius: 6px;
+      margin: 12px 0;
+    }
+
+    #workskin .ktTimeStamp p {
+      margin: 0;
+      padding: 0;
+      line-height: 1.2;
+      display: inline;
+    }
+
+    /* Message Container */
+    #workskin .ktMsgBox {
+      display: flex;
+      margin-bottom: 10px;
+      width: 100%;
+    }
+
+    /* left message */
+    #workskin .ktLeft {
+      justify-content: flex-start;
+    }
+
+
+    /* right message */
+    #workskin .ktRight {
+      justify-content: flex-end;
+    }
+
+    /* avatar */
+    #workskin .ktAvatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50px;
+      overflow: hidden;
+      margin-right: 7px;
+    }
+
+    #workskin .ktAvatar p {
+      margin: 0;
+      padding: 0;
+    }
+
+    #workskin .ktAvatar img {
+      width: 36px;
+      height: 36px;
+      display: block;
+    }
+
+    /* nickname (group chat style) */
+    #workskin .ktNick-Bubble {
+      display: flex;
+      margin-right: 45px;
+      flex-direction: column;
+      max-width: 197px;
+      /* 头像宽度 + margin-right */
+
+    }
+
+    #workskin .ktNick {
+      font-size: 11px;
+      margin-left: 2px;
+      margin-bottom: 2px;
+      color: #444;
+      align-self: flex-start;
+    }
+
+    #workskin .ktNick p {
+      margin: 0;
+      padding: 0;
+      line-height: 1.2;
+      display: inline;
+    }
+
+    /* message bubble */
+    #workskin .ktBubble {
+      max-width: 100%;
+      padding: 8px 10px;
+      font-size: 13px;
+      border-radius: 14px;
+      position: relative;
+      line-height: 1.3;
+    }
+
+    #workskin .ktBubble p {
+      margin: 0;
+      padding: 0;
+      line-height: 1.2;
+      display: inline;
+    }
+
+    /* left bubble style */
+    #workskin .ktLeft .ktBubble {
+      max-width: 70vw;
+      background: #fff;
+      border: 1px solid #ddd;
+      align-self: flex-start;
+    }
+
+    /* right bubble style */
+    #workskin .ktRight .ktBubble {
+      max-width: 65%;
+      background: #ffe200;
+      border: 1px solid #d4c000;
+      align-self: flex-end;
+    }
+
+
+
+    /* Kakao style image container */
+    #workskin .ktImageWrap {
+      width: 42%;
+      margin-right: 5px;
+      margin: 0px 0;
+      align-self: flex-end;
+      display: flex;
+      justify-content: center;
+      margin-bottom: 8px;
+
+    }
+
+
+    #workskin .ktImageWrap p {
+      margin: 0;
+      padding: 0;
+
+    }
+
+    #workskin .ktImageWrap img {
+      max-width: 100%;
+      height: auto;
+      border: none;
+      border-radius: 20px;
+    }
+
+    #workskin .allWeChatImage {
+      width: 100%;
+      margin-right: 5px;
+      margin: 0px 0;
+      align-self: center;
+      display: flex;
+      justify-content: center;
+    }
+
+    #workskin .ktImageWrap img {
+      max-width: 100%;
+      height: auto;
+      border: none;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="workskin">
+
+         <div class="Kt-container">
+            <div class="Kt-screen">
+                <!-- header -->
+                <div class="ktTopBar">
+                    <span class="ktTitle">马柏全</span>
+
+                </div>
+
+                <!-- scroll -->
+                <div class="AllImageZone">
+                    
+                    <p><img src="https://archive.org/download/seadream/41.jpg" alt="weixin" class="allWeChatImage"></p>
+                </div>
+            </div>
+        </div>
+
+
+
+
+    <div class="forum-container">
+      <div class="twi-screen">
+        <div class="top-bar">
+          <div class="left-section">
+            <div class="back-btn">
+
+              <p>←</p>
+            </div>
+          </div>
+          <div class="middle-section">
+            <h1 class="title">following</h1>
+
+            <p class="post-count">1,823 个新帖</p>
+          </div>
+          <div class="right-section">
+            <div class="follow-btn">
+
+              <p>更多</p>
+            </div>
+          </div>
+        </div>
+        <div class="tab-bar">
+          <div class="active-tab">
+
+            <p>帖子</p>
+          </div>
+          <div class="inactive-tab">
+
+            <p>回复</p>
+          </div>
+          <div class="inactive-tab">
+
+            <p>媒体</p>
+          </div>
+        </div>
+        <div class="twi-scrollable-content">
+          <div class="user-info">
+
+            <p><img src="https://archive.org/download/seadream/2.jpg" alt="zkl" class="avatar"></p>
+            <div>
+              <div class="user-name">
+
+                <p>zkl</p>
+              </div>
+              <div class="user-handle">
+
+                <p>@zkkl_</p>
+              </div>
+            </div>
+          </div>
+          <div class="post-text">
+
+            <p>挂黑公示
+            </p>
+          </div>
+
+          <p><img src="https://archive.org/download/seadream/15.png" alt="帖子图片" class="post-image"></p>
+          <div class="post-meta">
+            <div>
+
+              <p>11:50 上午 · 08 9月 25</p>
+            </div>
+          </div>
+          <div class="interaction-container">
+            <div class="interaction-data">
+              <div class="interaction-item">
+
+                <p><span class="number">67</span>
+                  <span class="texts">转推</span>
+                </p>
+              </div>
+              <div class="interaction-item">
+
+                <p><span class="number">27</span>
+                  <span class="texts">引用推文</span>
+                </p>
+              </div>
+              <div class="interaction-item">
+
+                <p><span class="number">9,741</span>
+                  <span class="texts">喜欢</span>
+                </p>
+              </div>
+            </div>
+          </div>
+
+
+          <div class="comments">
+            <div class="comment">
+
+              <p><img src="https://archive.org/download/seadream/1.png" alt="mbq" class="comment-avatar"></p>
+              <div class="comment-content">
+                <div class="comment-header">
+
+                  <p><span class="comment-name">Markkk_</span>
+                    <span class="comment-handle">@maboooq</span>
+                    <span class="comment-time">· 36s</span>
+                  </p>
+                </div>
+                <div class="comment-reply-line">
+
+                  <p>回复 <a href="#" rel="nofollow">@zkkl_</a></p>
+                </div>
+                <div class="comment-text">
+
+                  <p>汪汪汪 U･ᴥ･U                  
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="comment">
+
+              <p><img src="https://archive.org/download/seadream/5.jpg" alt="llq" class="comment-avatar"></p>
+              <div class="comment-content">
+                <div class="comment-header">
+
+                  <p><span class="comment-name">llq</span>
+                    <span class="comment-handle">@llq</span>
+                    <span class="comment-time">· 29s</span>
+                  </p>
+                </div>
+                <div class="comment-reply-line">
+
+                  <p>回复 <a href="#" rel="nofollow">@maboooq</a> 和 <a href="#" rel="nofollow">@zkkl_</a></p>
+                </div>
+                <div class="comment-text">
+
+                  <p>狗叫什么，没见我老公烦你吗</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="comment">
+
+              <p><img src="https://archive.org/download/seadream/2.jpg" alt="zkl" class="comment-avatar"></p>
+              <div class="comment-content">
+                <div class="comment-header">
+
+                  <p><span class="comment-name">zkl</span>
+                    <span class="comment-handle">@zkkl_</span>
+                    <span class="comment-time">· 23s</span>
+                  </p>
+                </div>
+                <div class="comment-reply-line">
+
+                  <p>回复 <a href="#" rel="nofollow">@llq</a> 和 <a href="#" rel="nofollow">@maboooq</a></p>
+                </div>
+                <div class="comment-text">
+
+                  <p>别狗叫</p>
+                </div>
+              </div>
+            </div>
+
+
+            <div class="comment-divider"></div>
+
+
+            <div class="comment">
+
+              <p><img src="https://archive.org/download/seadream/3.jpg" alt="xsly" class="comment-avatar"></p>
+              <div class="comment-content">
+                <div class="comment-header">
+
+                  <p><span class="comment-name">xsly</span>
+                    <span class="comment-handle">@xsly</span>
+                    <span class="comment-time">· 15s</span>
+                  </p>
+                </div>
+                <div class="comment-reply-line">
+
+                  <p>回复 <a href="#" rel="nofollow">@zkkl_</a></p>
+                </div>
+                <div class="comment-text">
+
+                  <p>啧啧啧老妈真骚老爸真会kswl</p>
+                </div>
+              </div>
+            </div>
+
+
+
+            <div class="comment-divider"></div>
+
+
+
+          </div>
+
+
+
+          <div class="user-info">
+
+            <p><img src="https://archive.org/download/seadream/1.png" alt="zkl" class="avatar"></p>
+            <div>
+              <div class="user-name">
+
+                <p>Markkk_</p>
+              </div>
+              <div class="user-handle">
+
+                <p>@maboooq</p>
+              </div>
+            </div>
+          </div>
+          <div class="post-text">
+
+            <p>我爽死了，z 老师被我调成啥样了</p>
+          </div>
+
+          <p><img src="https://archive.org/download/seadream/31.png" alt="帖子图片" class="post-image"></p>
+          <div class="post-meta">
+            <div>
+
+              <p>11:34 上午 · 08 9月 25</p>
+            </div>
+          </div>
+          <div class="interaction-container">
+            <div class="interaction-data">
+              <div class="interaction-item">
+
+                <p><span class="number">15</span>
+                  <span class="texts">转推</span>
+                </p>
+              </div>
+              <div class="interaction-item">
+
+                <p><span class="number">5</span>
+                  <span class="texts">引用推文</span>
+                </p>
+              </div>
+              <div class="interaction-item">
+
+                <p><span class="number">314</span>
+                  <span class="texts">喜欢</span>
+                </p>
+              </div>
+            </div>
+          </div>
+
+
+
+
+
+
+          <div class="comments">
+
+            <div class="comment">
+
+              <p><img src="https://archive.org/download/seadream/6.jpg" alt="hzn" class="comment-avatar"></p>
+              <div class="comment-content">
+                <div class="comment-header">
+
+                  <p><span class="comment-name">hzn</span>
+                    <span class="comment-handle">@hzn</span>
+                    <span class="comment-time">· 25s</span>
+                  </p>
+                </div>
+                <div class="comment-reply-line">
+
+                  <p>回复 <a href="#" rel="nofollow">@maboooq</a></p>
+                </div>
+                <div class="comment-text">
+
+                  <p>老公说话我好爽</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="comment">
+
+              <p><img src="https://archive.org/download/seadream/3.jpg" alt="xsly" class="comment-avatar"></p>
+              <div class="comment-content">
+                <div class="comment-header">
+
+                  <p><span class="comment-name">xsly</span>
+                    <span class="comment-handle">@xsly</span>
+                    <span class="comment-time">· 21s</span>
+                  </p>
+                </div>
+                <div class="comment-reply-line">
+
+                  <p>回复 <a href="#" rel="nofollow">@hzn</a> 和 <a href="#" rel="nofollow">@maboooq</a></p>
+                </div>
+                <div class="comment-text">
+
+                  <p>马柏全屌插张康乐逼里你也梦</p>
+                </div>
+              </div>
+            </div>
+
+
+            <div class="comment-divider"></div>
+
+             <div class="comment">
+
+              <p><img src="https://archive.org/download/seadream/4.jpg" alt="kbcq" class="comment-avatar"></p>
+              <div class="comment-content">
+                <div class="comment-header">
+
+                  <p><span class="comment-name">kbcq</span>
+                    <span class="comment-handle">@kbcq</span>
+                    <span class="comment-time">· 19s</span>
+                  </p>
+                </div>
+                <div class="comment-reply-line">
+
+                  <p>回复 <a href="#" rel="nofollow">@maboooq</a></p>
+                </div>
+                <div class="comment-text">
+
+                  <p>真正的1从不占口头便宜，就这么哄老婆</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="comment">
+
+              <p><img src="https://archive.org/download/seadream/1.png" alt="mbq" class="comment-avatar"></p>
+              <div class="comment-content">
+                <div class="comment-header">
+
+                  <p><span class="comment-name">Markkk_</span>
+                    <span class="comment-handle">@maboooq</span>
+                    <span class="comment-time">· 16s</span>
+                  </p>
+                </div>
+                <div class="comment-reply-line">
+
+                  <p>回复 <a href="#" rel="nofollow">@kbcq</a></p>
+                </div>
+                <div class="comment-text">
+
+                  <p>谢谢夸奖，我主页视频请多多欣赏🫣                  
+                  </p>
+                </div>
+              </div>
+            </div>
+
+             <div class="comment-divider"></div>
+
+
+
+          </div>
+  
+
+        </div>
+      </div>
+    </div>
+
+
+         <div class="Kt-container">
+            <div class="Kt-screen">
+                <!-- header -->
+                <div class="ktTopBar">
+                    <span class="ktTitle">马柏全</span>
+
+                </div>
+
+                <!-- scroll -->
+                <div class="AllImageZone">
+                    
+                    <p><img src="https://archive.org/download/seadream/42.jpg" alt="weixin" class="allWeChatImage"></p>
+                </div>
+            </div>
+        </div>
+
+
+
+    <div class="forum-container">
+      <div class="twi-screen">
+        <div class="top-bar">
+          <div class="left-section">
+            <div class="back-btn">
+
+              <p>←</p>
+            </div>
+          </div>
+          <div class="middle-section">
+            <h1 class="title">following</h1>
+
+            <p class="post-count">1,219 个新帖</p>
+          </div>
+          <div class="right-section">
+            <div class="follow-btn">
+
+              <p>更多</p>
+            </div>
+          </div>
+        </div>
+        <div class="tab-bar">
+          <div class="active-tab">
+
+            <p>帖子</p>
+          </div>
+          <div class="inactive-tab">
+
+            <p>回复</p>
+          </div>
+          <div class="inactive-tab">
+
+            <p>媒体</p>
+          </div>
+        </div>
+        <div class="twi-scrollable-content">
+          <div class="user-info">
+
+            <p><img src="https://archive.org/download/seadream/1.png" alt="mbq" class="avatar"></p>
+            <div>
+              <div class="user-name">
+
+                <p>Markkk_</p>
+              </div>
+              <div class="user-handle">
+
+                <p>@maboooq</p>
+              </div>
+            </div>
+          </div>
+          <div class="post-text">
+
+            <p>野吹一则</p>
+            <p>骚狗在山上发情，洗手间就地正法</p>
+
+          </div>
+
+          <p><img src="https://archive.org/download/seadream/32.png" alt="帖子图片" class="post-image"></p>
+          <div class="post-meta">
+            <div>
+
+              <p>04:53 下午 · 09 9月 25</p>
+            </div>
+          </div>
+          <div class="interaction-container">
+            <div class="interaction-data">
+              <div class="interaction-item">
+
+                <p><span class="number">34</span>
+                  <span class="texts">转推</span>
+                </p>
+              </div>
+              <div class="interaction-item">
+
+                <p><span class="number">4</span>
+                  <span class="texts">引用推文</span>
+                </p>
+              </div>
+              <div class="interaction-item">
+
+                <p><span class="number">671</span>
+                  <span class="texts">喜欢</span>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="user-info">
+
+            <p><img src="https://archive.org/download/seadream/1.png" alt="mbq" class="avatar"></p>
+            <div>
+              <div class="user-name">
+
+                <p>Markkk_</p>
+              </div>
+              <div class="user-handle">
+
+                <p>@maboooq</p>
+              </div>
+            </div>
+          </div>
+          <div class="post-text">
+
+            <p>终于下山了回民宿🤓受不了了我最爱粉内裤，z 老师还准备了这套😳<br/>
+
+操 1 真是别有一番风味，和 z 老师以前的片里都不一样🥲 手都摸到他屁股抠进去了还在条件反射叫老婆，挨操得翻白眼了还会主动往下吞“老婆别累着了我来动吧”做爱时总是不长记性会主动去摸鸡巴，得拷起来或者反扣着手</p>
+          </div>
+
+          <p><img src="https://archive.org/download/seadream/33.png" alt="帖子图片" class="post-image"></p>
+          <div class="post-meta">
+            <div>
+
+              <p>07:17 下午 · 09 9月 25</p>
+            </div>
+          </div>
+          <div class="interaction-container">
+            <div class="interaction-data">
+              <div class="interaction-item">
+
+                <p><span class="number">34</span>
+                  <span class="texts">转推</span>
+                </p>
+              </div>
+              <div class="interaction-item">
+
+                <p><span class="number">3</span>
+                  <span class="texts">引用推文</span>
+                </p>
+              </div>
+              <div class="interaction-item">
+
+                <p><span class="number">553</span>
+                  <span class="texts">喜欢</span>
+                </p>
+              </div>
+            </div>
+          </div>
+
+
+
+
+          <div class="user-info">
+
+            <p><img src="https://archive.org/download/seadream/1.png" alt="mbq" class="avatar"></p>
+            <div>
+              <div class="user-name">
+
+                <p>Markkk_</p>
+              </div>
+              <div class="user-handle">
+
+                <p>@maboooq</p>
+              </div>
+            </div>
+          </div>
+          <div class="post-text">
+
+            <p>正面体位的时候鸡巴就抵在小腹上晃一甩一甩地射了自己满胸，淌下来和流奶一样，我操z 老师真是我哥哥老婆妈妈😚</p>
+          </div>
+
+          <p><img src="https://archive.org/download/seadream/34.png" alt="帖子图片" class="post-image"></p>
+
+          <div class="post-meta">
+            <div>
+
+              <p>07:32 上午 · 09 9月 25</p>
+            </div>
+          </div>
+          <div class="interaction-container">
+            <div class="interaction-data">
+              <div class="interaction-item">
+
+                <p><span class="number">12</span>
+                  <span class="texts">转推</span>
+                </p>
+              </div>
+              <div class="interaction-item">
+
+                <p><span class="number">7</span>
+                  <span class="texts">引用推文</span>
+                </p>
+              </div>
+              <div class="interaction-item">
+
+                <p><span class="number">240</span>
+                  <span class="texts">喜欢</span>
+                </p>
+              </div>
+            </div>
+          </div>
+
+
+
+          <div class="user-info">
+
+            <p><img src="https://archive.org/download/seadream/1.png" alt="mbq" class="avatar"></p>
+            <div>
+              <div class="user-name">
+
+                <p>Markkk_</p>
+              </div>
+              <div class="user-handle">
+
+                <p>@maboooq</p>
+              </div>
+            </div>
+          </div>
+          <div class="post-text">
+
+            <p>z 老师吃屌狂😌大早上就被口醒了，一脸懵逼盯着他专心致志舔我鸡巴，突然想戏弄他一下，于是抽出鸡巴往他脸上猛扇，留下鸡巴形状的红印，z 老师被打懵了抬头看我像只无辜的小动物，我憋不住笑又得装 s 感一点。<br/>
+“看什么看，奖励你的，继续舔。”<br/>
+“好的主人。”坏崽子掐我鸡巴蛋，等着被操尿吧😃</p>
+          </div>
+
+          <p><img src="https://archive.org/download/seadream/35.jpg" alt="帖子图片" class="post-image"></p>
+          <div class="post-meta">
+            <div>
+
+              <p>07:49 下午 · 09 9月 25</p>
+            </div>
+          </div>
+          <div class="interaction-container">
+            <div class="interaction-data">
+              <div class="interaction-item">
+
+                <p><span class="number">46</span>
+                  <span class="texts">转推</span>
+                </p>
+              </div>
+              <div class="interaction-item">
+
+                <p><span class="number">9</span>
+                  <span class="texts">引用推文</span>
+                </p>
+              </div>
+              <div class="interaction-item">
+
+                <p><span class="number">614</span>
+                  <span class="texts">喜欢</span>
+                </p>
+              </div>
+            </div>
+          </div>
+
+
+          <div class="user-info">
+
+            <p><img src="https://archive.org/download/seadream/2.jpg" alt="zkl" class="avatar"></p>
+            <div>
+              <div class="user-name">
+
+                <p>zkl</p>
+              </div>
+              <div class="user-handle">
+
+                <p>@zkkl_</p>
+              </div>
+            </div>
+          </div>
+          <div class="post-text">
+
+            <p>No.6 十足的下流<br/>
+完整版在 m 老师主页<br/>
+无法确切形容这种感觉<br/>
+被命令被占有被支配<br/>
+挺爽的 很有安全感<br/>
+很喜欢💓</p>
+          </div>
+
+          <p><img src="https://archive.org/download/seadream/16.png" alt="帖子图片" class="post-image"></p>
+          <div class="post-meta">
+            <div>
+
+              <p>11:34 上午 · 10 9月 25</p>
+            </div>
+          </div>
+          <div class="interaction-container">
+            <div class="interaction-data">
+              <div class="interaction-item">
+
+                <p><span class="number">95</span>
+                  <span class="texts">转推</span>
+                </p>
+              </div>
+              <div class="interaction-item">
+
+                <p><span class="number">57</span>
+                  <span class="texts">引用推文</span>
+                </p>
+              </div>
+              <div class="interaction-item">
+
+                <p><span class="number">8，314</span>
+                  <span class="texts">喜欢</span>
+                </p>
+              </div>
+            </div>
+          </div>
+
+
+
+
+
+
+          <div class="comments">
+
+            <div class="comment">
+
+              <p><img src="https://archive.org/download/seadream/5.jpg" alt="llq" class="comment-avatar"></p>
+              <div class="comment-content">
+                <div class="comment-header">
+
+                  <p><span class="comment-name">llq</span>
+                    <span class="comment-handle">@llq</span>
+                    <span class="comment-time">· 25s</span>
+                  </p>
+                </div>
+                <div class="comment-reply-line">
+
+                  <p>回复 <a href="#" rel="nofollow">@zkkl_</a></p>
+                </div>
+                <div class="comment-text">
+
+                  <p>老公你现在不仅被梦男粉丝操成痴呆m了，营业也是相方帮你😅</p>
+                </div>
+              </div>
+            </div>
+
+
+
+            <div class="comment-divider"></div>
+
+
+
+          </div>
+
+
+
+
+        </div>
+      </div>
+    </div>
+
+
+
+
+         <div class="Kt-container">
+            <div class="Kt-screen">
+                <!-- header -->
+                <div class="ktTopBar">
+                    <span class="ktTitle">马柏全</span>
+
+                </div>
+
+                <!-- scroll -->
+                <div class="AllImageZone">
+                    
+                    <p><img src="https://archive.org/download/seadream/43.jpg" alt="weixin" class="allWeChatImage"></p>
+                </div>
+            </div>
+        </div>
+
+
+
+    <div class="forum-container">
+      <div class="twi-screen">
+        <div class="top-bar">
+          <div class="left-section">
+            <div class="back-btn">
+
+              <p>←</p>
+            </div>
+          </div>
+          <div class="middle-section">
+            <h1 class="title">Markkk_</h1>
+
+            <p class="post-count">1,236 个帖子</p>
+          </div>
+          <div class="right-section">
+            <div class="follow-btn">
+
+              <p>关注</p>
+            </div>
+          </div>
+        </div>
+        <div class="tab-bar">
+          <div class="active-tab">
+
+            <p>帖子</p>
+          </div>
+          <div class="inactive-tab">
+
+            <p>回复</p>
+          </div>
+          <div class="inactive-tab">
+
+            <p>媒体</p>
+          </div>
+        </div>
+        <div class="twi-scrollable-content">
+
+
+          <div class="user-info">
+
+            <p><img src="https://archive.org/download/seadream/1.png" alt="mbq" class="avatar"></p>
+            <div>
+              <div class="user-name">
+
+                <p>Markkk_🔒</p>
+              </div>
+              <div class="user-handle">
+
+                <p>@maboooq</p>
+              </div>
+            </div>
+          </div>
+          <div class="post-text">
+
+            <p>能被坐就不错了 还想被爱</p>
+          </div>
+         
+            <div class="post-meta">
+              <div>
+
+                <p>11:51 下午 · 09 9月 25</p>
+              </div>
+            </div>
+            <div class="interaction-container">
+              <div class="interaction-data">
+                <div class="interaction-item">
+
+                  <p><span class="number">0</span>
+                    <span class="texts">转推</span>
+                  </p>
+                </div>
+                <div class="interaction-item">
+
+                  <p><span class="number">0</span>
+                    <span class="texts">引用推文</span>
+                  </p>
+                </div>
+                <div class="interaction-item">
+
+                  <p><span class="number">0</span>
+                    <span class="texts">喜欢</span>
+                  </p>
+                </div>
+              </div>
+            </div>
+
+                    <div class="user-info">
+
+            <p><img src="https://archive.org/download/seadream/1.png" alt="mbq" class="avatar"></p>
+            <div>
+              <div class="user-name">
+
+                <p>Markkk_🔒</p>
+              </div>
+              <div class="user-handle">
+
+                <p>@maboooq</p>
+              </div>
+            </div>
+          </div>
+          <div class="post-text">
+
+            <p>不练了 反正他也不喜欢</p>
+          </div>
+
+          <p><img src="https://archive.org/download/seadream/36.png" alt="帖子图片" class="post-image"></p>
+         
+            <div class="post-meta">
+              <div>
+
+                <p>07:01 上午 · 10 9月 25</p>
+              </div>
+            </div>
+            <div class="interaction-container">
+              <div class="interaction-data">
+                <div class="interaction-item">
+
+                  <p><span class="number">0</span>
+                    <span class="texts">转推</span>
+                  </p>
+                </div>
+                <div class="interaction-item">
+
+                  <p><span class="number">0</span>
+                    <span class="texts">引用推文</span>
+                  </p>
+                </div>
+                <div class="interaction-item">
+
+                  <p><span class="number">0</span>
+                    <span class="texts">喜欢</span>
+                  </p>
+                </div>
+              </div>
+            </div>
+
+
+          <div class="user-info">
+
+            <p><img src="https://archive.org/download/seadream/1.png" alt="mbq" class="avatar"></p>
+            <div>
+              <div class="user-name">
+
+                <p>Markkk_🔒</p>
+              </div>
+              <div class="user-handle">
+
+                <p>@maboooq</p>
+              </div>
+            </div>
+          </div>
+          <div class="post-text">
+
+            <p>没在一起，先单方面提分手</p>
+          </div>
+         
+             <div class="post-meta">
+              <div>
+
+                <p>07:21 上午 · 10 9月 25</p>
+              </div>
+            </div>
+            <div class="interaction-container">
+              <div class="interaction-data">
+                <div class="interaction-item">
+
+                  <p><span class="number">0</span>
+                    <span class="texts">转推</span>
+                  </p>
+                </div>
+                <div class="interaction-item">
+
+                  <p><span class="number">0</span>
+                    <span class="texts">引用推文</span>
+                  </p>
+                </div>
+                <div class="interaction-item">
+
+                  <p><span class="number">0</span>
+                    <span class="texts">喜欢</span>
+                  </p>
+                </div>
+              </div>
+            </div>
+
+
+                     <div class="user-info">
+
+            <p><img src="https://archive.org/download/seadream/1.png" alt="mbq" class="avatar"></p>
+            <div>
+              <div class="user-name">
+
+                <p>Markkk_🔒</p>
+              </div>
+              <div class="user-handle">
+
+                <p>@maboooq</p>
+              </div>
+            </div>
+          </div>
+          <div class="post-text">
+
+            <p>我有啥意思，怎么认不清楚自己了</p>
+          </div>
+         
+            <div class="post-meta">
+              <div>
+
+                <p>10:14 上午 · 10 9月 25</p>
+              </div>
+            </div>
+            <div class="interaction-container">
+              <div class="interaction-data">
+                <div class="interaction-item">
+
+                  <p><span class="number">0</span>
+                    <span class="texts">转推</span>
+                  </p>
+                </div>
+                <div class="interaction-item">
+
+                  <p><span class="number">0</span>
+                    <span class="texts">引用推文</span>
+                  </p>
+                </div>
+                <div class="interaction-item">
+
+                  <p><span class="number">0</span>
+                    <span class="texts">喜欢</span>
+                  </p>
+                </div>
+              </div>
+            </div>
+
+          <div class="user-info">
+
+            <p><img src="https://archive.org/download/seadream/1.png" alt="mbq" class="avatar"></p>
+            <div>
+              <div class="user-name">
+
+                <p>Markkk_🔒</p>
+              </div>
+              <div class="user-handle">
+
+                <p>@maboooq</p>
+              </div>
+            </div>
+          </div>
+          <div class="post-text">
+
+            <p>特么我狗还在他家，好吧他拍的，看着不错吧，好有爱</p>
+          </div>
+         <p><img src="https://archive.org/download/seadream/37.png" alt="帖子图片" class="post-image"></p>
+            <div class="post-meta">
+              <div>
+
+                <p>11:53 上午 · 10 9月 25</p>
+              </div>
+            </div>
+            <div class="interaction-container">
+              <div class="interaction-data">
+                <div class="interaction-item">
+
+                  <p><span class="number">0</span>
+                    <span class="texts">转推</span>
+                  </p>
+                </div>
+                <div class="interaction-item">
+
+                  <p><span class="number">0</span>
+                    <span class="texts">引用推文</span>
+                  </p>
+                </div>
+                <div class="interaction-item">
+
+                  <p><span class="number">0</span>
+                    <span class="texts">喜欢</span>
+                  </p>
+                </div>
+              </div>
+            </div>
+
+          <div class="user-info">
+
+            <p><img src="https://archive.org/download/seadream/1.png" alt="mbq" class="avatar"></p>
+            <div>
+              <div class="user-name">
+
+                <p>Markkk_🔒</p>
+              </div>
+              <div class="user-handle">
+
+                <p>@maboooq</p>
+              </div>
+            </div>
+          </div>
+          <div class="post-text">
+
+            <p>可能就是上头了，你是有多缺爱以为自己不一样，还幻想被爱吗，不是一开始就说好了不会谈吗，整成唯一性真没意思，清醒点 No.6</p>
+          </div>
+         
+           <div class="post-meta">
+              <div>
+
+                <p>01:23 下午 · 10 9月 25</p>
+              </div>
+            </div>
+            <div class="interaction-container">
+              <div class="interaction-data">
+                <div class="interaction-item">
+
+                  <p><span class="number">0</span>
+                    <span class="texts">转推</span>
+                  </p>
+                </div>
+                <div class="interaction-item">
+
+                  <p><span class="number">0</span>
+                    <span class="texts">引用推文</span>
+                  </p>
+                </div>
+                <div class="interaction-item">
+
+                  <p><span class="number">0</span>
+                    <span class="texts">喜欢</span>
+                  </p>
+                </div>
+              </div>
+            </div>
+
+             <div class="user-info">
+
+            <p><img src="https://archive.org/download/seadream/1.png" alt="mbq" class="avatar"></p>
+            <div>
+              <div class="user-name">
+
+                <p>Markkk_🔒</p>
+              </div>
+              <div class="user-handle">
+
+                <p>@maboooq</p>
+              </div>
+            </div>
+          </div>
+          <div class="post-text">
+
+            <p>我就是臭发黄图的，回归!发成网黄情侣推了我好贱😹</p>
+          </div>
+         
+           <div class="post-meta">
+              <div>
+
+                <p>05:49 下午 · 10 9月 25</p>
+              </div>
+            </div>
+            <div class="interaction-container">
+              <div class="interaction-data">
+                <div class="interaction-item">
+
+                  <p><span class="number">0</span>
+                    <span class="texts">转推</span>
+                  </p>
+                </div>
+                <div class="interaction-item">
+
+                  <p><span class="number">0</span>
+                    <span class="texts">引用推文</span>
+                  </p>
+                </div>
+                <div class="interaction-item">
+
+                  <p><span class="number">0</span>
+                    <span class="texts">喜欢</span>
+                  </p>
+                </div>
+              </div>
+            </div>
+
+             <div class="user-info">
+
+            <p><img src="https://archive.org/download/seadream/1.png" alt="mbq" class="avatar"></p>
+            <div>
+              <div class="user-name">
+
+                <p>Markkk_🔒</p>
+              </div>
+              <div class="user-handle">
+
+                <p>@maboooq</p>
+              </div>
+            </div>
+          </div>
+          <div class="post-text">
+
+            <p>私信询问我安慰我的都感谢了，找我约的找我谈的都婉拒了，我勃起障碍</p>
+          </div>
+         
+           <div class="post-meta">
+              <div>
+
+                <p>08:23 下午 · 10 9月 25</p>
+              </div>
+            </div>
+            <div class="interaction-container">
+              <div class="interaction-data">
+                <div class="interaction-item">
+
+                  <p><span class="number">0</span>
+                    <span class="texts">转推</span>
+                  </p>
+                </div>
+                <div class="interaction-item">
+
+                  <p><span class="number">0</span>
+                    <span class="texts">引用推文</span>
+                  </p>
+                </div>
+                <div class="interaction-item">
+
+                  <p><span class="number">0</span>
+                    <span class="texts">喜欢</span>
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="user-info">
+
+            <p><img src="https://archive.org/download/seadream/1.png" alt="mbq" class="avatar"></p>
+            <div>
+              <div class="user-name">
+
+                <p>Markkk_🔒</p>
+              </div>
+              <div class="user-handle">
+
+                <p>@maboooq</p>
+              </div>
+            </div>
+          </div>
+          <div class="post-text">
+
+            <p>目前的生活重心是打飞机，晚安💤</p>
+          </div>
+         
+           <div class="post-meta">
+              <div>
+
+                <p>10:43 下午 · 10 9月 25</p>
+              </div>
+            </div>
+            <div class="interaction-container">
+              <div class="interaction-data">
+                <div class="interaction-item">
+
+                  <p><span class="number">0</span>
+                    <span class="texts">转推</span>
+                  </p>
+                </div>
+                <div class="interaction-item">
+
+                  <p><span class="number">0</span>
+                    <span class="texts">引用推文</span>
+                  </p>
+                </div>
+                <div class="interaction-item">
+
+                  <p><span class="number">0</span>
+                    <span class="texts">喜欢</span>
+                  </p>
+                </div>
+              </div>
+            </div>
+
+
+          </div>
+        </div>
+      </div>
+  
+
+
+    <div class="forum-container">
+      <div class="twi-screen">
+        <div class="top-bar">
+          <div class="left-section">
+            <div class="back-btn">
+
+              <p>←</p>
+            </div>
+          </div>
+          <div class="middle-section">
+            <h1 class="title">zkl</h1>
+
+            <p class="post-count">1,912 个帖子</p>
+          </div>
+          <div class="right-section">
+            <div class="follow-btn">
+
+              <p>关注</p>
+            </div>
+          </div>
+        </div>
+        <div class="tab-bar">
+          <div class="active-tab">
+
+            <p>帖子</p>
+          </div>
+          <div class="inactive-tab">
+
+            <p>回复</p>
+          </div>
+          <div class="inactive-tab">
+
+            <p>媒体</p>
+          </div>
+        </div>
+        <div class="twi-scrollable-content">
+          <div class="user-info">
+
+            <p><img src="https://archive.org/download/seadream/2.jpg" alt="zkl" class="avatar"></p>
+            <div>
+              <div class="user-name">
+
+                <p>zkl</p>
+              </div>
+              <div class="user-handle">
+
+                <p>@zkkl_</p>
+              </div>
+            </div>
+          </div>
+          <div class="post-text">
+
+            <p>有其父必有其子，只知道教坏的
+            </p>
+          </div>
+
+          <p><img src="https://archive.org/download/seadream/20.jpg" alt="帖子图片" class="post-image"></p>
+          <div class="post-meta">
+            <div>
+
+              <p>11:50 上午 · 10 9月 25</p>
+            </div>
+          </div>
+          <div class="interaction-container">
+            <div class="interaction-data">
+              <div class="interaction-item">
+
+                <p><span class="number">67</span>
+                  <span class="texts">转推</span>
+                </p>
+              </div>
+              <div class="interaction-item">
+
+                <p><span class="number">27</span>
+                  <span class="texts">引用推文</span>
+                </p>
+              </div>
+              <div class="interaction-item">
+
+                <p><span class="number">9,741</span>
+                  <span class="texts">喜欢</span>
+                </p>
+              </div>
+            </div>
+          </div>
+
+
+          <div class="user-info">
+
+            <p><img src="https://archive.org/download/seadream/2.jpg" alt="zkl" class="avatar"></p>
+            <div>
+              <div class="user-name">
+
+                <p>zkl</p>
+              </div>
+              <div class="user-handle">
+
+                <p>@zkkl_</p>
+              </div>
+            </div>
+          </div>
+          <div class="post-text">
+
+            <p>杭州喝酒dd🙌全杭州的骚0都来
+            </p>
+          </div>
+
+          <p><img src="https://archive.org/download/seadream/17.jpg" alt="帖子图片" class="post-image"></p>
+          <div class="post-meta">
+            <div>
+
+              <p>07:30 下午 · 10 9月 25</p>
+            </div>
+          </div>
+          <div class="interaction-container">
+            <div class="interaction-data">
+              <div class="interaction-item">
+
+                <p><span class="number">72</span>
+                  <span class="texts">转推</span>
+                </p>
+              </div>
+              <div class="interaction-item">
+
+                <p><span class="number">12</span>
+                  <span class="texts">引用推文</span>
+                </p>
+              </div>
+              <div class="interaction-item">
+
+                <p><span class="number">6,219</span>
+                  <span class="texts">喜欢</span>
+                </p>
+              </div>
+            </div>
+          </div>
+         
+
+
+
+      
+  
+
+        </div>
+      </div>
+    </div>
+
+
+    <div class="Kt-container">
+      <div class="Kt-screen">
+        <!-- header -->
+        <div class="ktTopBar">
+          <span class="ktTitle">深夜福利 (1924)</span>
+
+        </div>
+
+        <!-- scroll -->
+        <div class="ktScrollZone">
+
+          <div class="ktTimeStamp">23:01</div>
+
+          <!-- left message -->
+          <div class="ktMsgBox ktLeft">
+            <div class="ktAvatar"><img src="https://archive.org/download/seadream/3.jpg"></div>
+            <div class="ktNick-Bubble">
+              <div class="ktNick">xsly</div>
+              <div class="ktBubble">ber 老妈你啥意思</div>
+            </div>
+          </div>
+
+          <div class="ktMsgBox ktLeft">
+            <div class="ktAvatar"><img src="https://archive.org/download/seadream/3.jpg"></div>
+            <div class="ktNick-Bubble">
+              <div class="ktNick">xsly</div>
+              <div class="ktBubble">后面塞一根前面又寂寞了</div>
+            </div>
+          </div>
+
+          <div class="ktMsgBox ktLeft">
+            <div class="ktAvatar"><img src="https://archive.org/download/seadream/3.jpg"></div>
+            <div class="ktNick-Bubble">
+              <div class="ktNick">xsly</div>
+              <div class="ktBubble">守守夫道吧</div>
+            </div>
+          </div>
+
+
+
+          <!-- right message -->
+          <div class="ktMsgBox ktRight">
+            <div class="ktBubble">卧槽气死我了</div>
+          </div>
+
+
+          <div class="ktMsgBox ktRight">
+            <div class="ktBubble">你们让 m 老师守点夫道吧，谁几把惹他了，日完就跑</div>
+          </div>
+
+          <div class="ktMsgBox ktRight">
+            <div class="ktBubble">干得不是好好的琴瑟和鸣了吗，谁几把知道他脑子里想啥</div>
+          </div>
+
+
+          <!-- left message -->
+          <div class="ktMsgBox ktLeft">
+            <div class="ktAvatar"><img src="https://archive.org/download/seadream/3.jpg"></div>
+            <div class="ktNick-Bubble">
+              <div class="ktNick">xsly</div>
+              <div class="ktBubble">老爸怎么这样</div>
+            </div>
+          </div>
+
+          <div class="ktMsgBox ktLeft">
+            <div class="ktAvatar"><img src="https://archive.org/download/seadream/3.jpg"></div>
+            <div class="ktNick-Bubble">
+              <div class="ktNick">xsly</div>
+              <div class="ktBubble">老爸有精神病你忍忍他</div>
+            </div>
+          </div>
+
+          <div class="ktMsgBox ktLeft">
+            <div class="ktAvatar"><img src="https://archive.org/download/seadream/3.jpg"></div>
+            <div class="ktNick-Bubble">
+              <div class="ktNick">xsly</div>
+              <div class="ktBubble">求合手</div>
+            </div>
+          </div>
+
+          <!-- left message -->
+          <div class="ktMsgBox ktLeft">
+            <div class="ktAvatar"><img src="https://archive.org/download/seadream/5.jpg"></div>
+            <div class="ktNick-Bubble">
+              <div class="ktNick">llq</div>
+              <div class="ktBubble">我老公美美单身了</div>
+            </div>
+          </div>          
+
+          <!-- right -->
+          <div class="ktMsgBox ktRight">
+            <div class="ktBubble">就没谈过</div>
+          </div>
+
+
+         
+          <!-- left message -->
+          <div class="ktMsgBox ktLeft">
+            <div class="ktAvatar"><img src="https://archive.org/download/seadream/3.jpg"></div>
+            <div class="ktNick-Bubble">
+              <div class="ktNick">xsly</div>
+              <div class="ktBubble">没谈搞什么暧昧？md又被男同骗了</div>
+            </div>
+          </div>
+
+
+
+          <!-- right -->
+          <div class="ktMsgBox ktRight">
+            <div class="ktBubble">给要过了还在乎谈没谈吗</div>
+          </div>
+
+          <div class="ktMsgBox ktRight">
+            <div class="ktBubble">卧槽气死我了，日都日了爽也爽死了，见了几次面，也出去玩了，一起住我家，我觉得快把炮友谈成恋爱了，他几把就走了</div>
+          </div>
+
+
+          <!-- left message -->
+          <div class="ktMsgBox ktLeft">
+            <div class="ktAvatar"><img src="https://archive.org/download/seadream/3.jpg"></div>
+            <div class="ktNick-Bubble">
+              <div class="ktNick">xsly</div>
+              <div class="ktBubble">我就知道马张是真的</div>
+            </div>
+          </div>
+
+           <!-- right -->
+          <div class="ktMsgBox ktRight">
+            <div class="ktBubble">我想不通了</div>
+          </div>
+
+          
+          <!-- left message -->
+          <div class="ktMsgBox ktLeft">
+            <div class="ktAvatar"><img src="https://archive.org/download/seadream/3.jpg"></div>
+            <div class="ktNick-Bubble">
+              <div class="ktNick">xsly</div>
+              <div class="ktBubble">老妈我求你了再想想，急死我了你俩不打炮想咋地</div>
+            </div>
+          </div>
+
+
+
+          <div class="ktMsgBox ktRight">
+            <div class="ktBubble">就昨天出去爬山了，昨天还好好的，山上也日了，下山回民宿也日了，日完出去喝酒了，喝完酒回我家住，今天早上也给他口醒了，我睡个回笼觉他就不见了</div>
+          </div>
+
+ 
+          <!-- left message -->
+          <div class="ktMsgBox ktLeft">
+            <div class="ktAvatar"><img src="https://archive.org/download/seadream/3.jpg"></div>
+            <div class="ktNick-Bubble">
+              <div class="ktNick">xsly</div>
+              <div class="ktBubble">老爸老妈就这么不要脸野战</div>
+            </div>
+          </div>
+
+          <div class="ktMsgBox ktRight">
+            <div class="ktBubble">喂喂喂在洗手间呢</div>
+          </div>
+
+
+
+                    <!-- left message -->
+          <div class="ktMsgBox ktLeft">
+            <div class="ktAvatar"><img src="https://archive.org/download/seadream/3.jpg"></div>
+            <div class="ktNick-Bubble">
+              <div class="ktNick">xsly</div>
+              <div class="ktBubble">那也不要脸</div>
+            </div>
+          </div>
+
+          <div class="ktMsgBox ktLeft">
+            <div class="ktAvatar"><img src="https://archive.org/download/seadream/3.jpg"></div>
+            <div class="ktNick-Bubble">
+              <div class="ktNick">xsly</div>
+              <div class="ktBubble">老妈你就记得日来日去，中间就没其他情节吗</div>
+            </div>
+          </div>
+
+
+           <div class="ktMsgBox ktRight">
+            <div class="ktBubble">卧槽对了喝酒的时候酒吧放了everything will be okay，我说我前任很喜欢这首</div>
+          </div>        
+          
+          <div class="ktMsgBox ktRight">
+            <div class="ktBubble">我嘞个大草好像真是因为这个，当时意识不清了自顾自在那里说，他好像有点生气</div>
+          </div>   
+
+
+                    <div class="ktMsgBox ktLeft">
+            <div class="ktAvatar"><img src="https://archive.org/download/seadream/3.jpg"></div>
+            <div class="ktNick-Bubble">
+              <div class="ktNick">xsly</div>
+              <div class="ktBubble">老爸吃醋了吧这是！</div>
+            </div>
+          </div>
+
+                    <div class="ktMsgBox ktLeft">
+            <div class="ktAvatar"><img src="https://archive.org/download/seadream/3.jpg"></div>
+            <div class="ktNick-Bubble">
+              <div class="ktNick">xsly</div>
+              <div class="ktBubble">卧槽毫克</div>
+            </div>
+          </div>
+
+          <div class="ktMsgBox ktRight">
+            <div class="ktBubble">我给他讲了啊，早就断联了删掉了没关系了，我都来干这行了，哪里还谈得了正常恋爱</div>
+          </div>  
+          <div class="ktMsgBox ktRight">
+            <div class="ktBubble">tmd</div>
+          </div>  
+          <div class="ktMsgBox ktRight">
+            <div class="ktBubble">难怪不得昨晚回去就没再干一炮，好可惜</div>
+          </div>  
+          <div class="ktMsgBox ktRight">
+            <div class="ktBubble">还得是我早上胆子大趁他还没醒就偷吃了一嘴</div>
+          </div>  
+          <div class="ktMsgBox ktLeft">
+            <div class="ktAvatar"><img src="https://archive.org/download/seadream/3.jpg"></div>
+            <div class="ktNick-Bubble">
+              <div class="ktNick">xsly</div>
+              <div class="ktBubble">都什么时候了还想着少打一炮</div>
+            </div>
+          </div>
+          <div class="ktMsgBox ktLeft">
+            <div class="ktAvatar"><img src="https://archive.org/download/seadream/3.jpg"></div>
+            <div class="ktNick-Bubble">
+              <div class="ktNick">xsly</div>
+              <div class="ktBubble">快追夫</div>
+            </div>
+          </div>
+          <div class="ktMsgBox ktLeft">
+            <div class="ktAvatar"><img src="https://archive.org/download/seadream/3.jpg"></div>
+            <div class="ktNick-Bubble">
+              <div class="ktNick">xsly</div>
+              <div class="ktBubble">以后还有千千万万炮</div>
+            </div>
+          </div>
+
+          <div class="ktMsgBox ktRight">
+            <div class="ktBubble">追鸡巴</div>
+          </div>  
+          <div class="ktMsgBox ktRight">
+            <div class="ktBubble">他给我都调成 m 了每天粗口我，扇我踩我，我现在不想着他都撸不出来了，你们懂吗刚有个小零来摸我，我特么以前就喜欢这款，我硬不起来特么性无能了</div>
+          </div>  
+          <div class="ktMsgBox ktRight">
+            <div class="ktBubble">我啥也没干他就跑了跟个小孩子一样，睡醒人不见了，说几句话不知道哪里惹到他了就给我拉黑，追来黑又也是把我拉黑之后直接私密账号了🙄</div>
+          </div>  
+          <div class="ktMsgBox ktRight">
+            <div class="ktBubble">我真是气到不行才出去喝酒了</div>
+          </div>  
+          <div class="ktMsgBox ktRight">
+            <div class="ktBubble">想被我操的人排到北京去了轮不上他</div>
+          </div>  
+          <div class="ktMsgBox ktLeft">
+            <div class="ktAvatar"><img src="https://archive.org/download/seadream/3.jpg"></div>
+            <div class="ktNick-Bubble">
+              <div class="ktNick">xsly</div>
+              <div class="ktBubble">但你性无能了老妈</div>
+            </div>
+          </div>
+          <div class="ktMsgBox ktLeft">
+            <div class="ktAvatar"><img src="https://archive.org/download/seadream/3.jpg"></div>
+            <div class="ktNick-Bubble">
+              <div class="ktNick">xsly</div>
+              <div class="ktBubble">老老实实被我老爸操不行吗😭</div>
+            </div>
+          </div>
+          <div class="ktMsgBox ktRight">
+            <div class="ktBubble">他麻烦死</div>
+          </div>  
+          <div class="ktMsgBox ktRight">
+            <div class="ktBubble">我可不想搞这一套</div>
+          </div>  
+          <div class="ktMsgBox ktRight">
+            <div class="ktBubble">生性就爱玩，拜拜就拜拜</div>
+          </div>  
+          <div class="ktMsgBox ktRight">
+            <div class="ktBubble">老子要去约炮</div>
+          </div>  
+
+
+
+        </div>
+      </div>
+    </div>
+
+
+
+
+
+  </div>
+</body>
+
+</html>
