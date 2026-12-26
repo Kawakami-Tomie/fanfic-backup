@@ -1,34 +1,34 @@
 # 同人作品集
 
-[文字作品](#文字作品)　·　[捡手机与图文](#捡手机与图文)　·　[Word 存档](./Word存档/)
+点击作品名进入独立分支，查看这部作品的全部稿本或图文。下方的章节链接可直接阅读总库里的文稿。
 
 ## 文字作品
 
-点击篇名或章节即可阅读。不同稿本按原文件名分别收录。
-
-| 作品 | 章节与版本 |
+| 作品分支 | 在线阅读 |
 | --- | --- |
-| 胎记 | [合稿](./作品/胎记/胎记.md) · [第一章　聚光灯](./作品/胎记/Chapter1-聚光灯.md) · [第二章　糖纸](./作品/胎记/Chapter2-糖纸.md) |
-| 脐带 | [第一章](./作品/脐带/【伊童】脐带.md) · [修订稿](./作品/脐带/【伊童】脐带（修.md) · [第二章](./作品/脐带/【伊童】脐带%2003.md) |
-| 学姐放学别走 | [原稿](./作品/学姐放学别走/pp%20学姐放学别走.md) · [另一版](./作品/学姐放学别走/pp%20学姐放学别走1.md) |
-| 短打 | [阅读全文](./作品/短打/短打.md) |
-
-### 师弟为何这样看着我
-
-[下旋河流](./作品/师弟为何这样看着我/下旋河流.md)　·　[坏孩子](./作品/师弟为何这样看着我/坏孩子.md)　·　[无人无辜](./作品/师弟为何这样看着我/无人无辜.md)　·　[教资](./作品/师弟为何这样看着我/教资.md)　·　[教资 Chap 3](./作品/师弟为何这样看着我/教资%20chap3.md)
+| [胎记](https://github.com/Kawakami-Tomie/fanfic-backup/tree/work/胎记) | [合稿](./作品/胎记/胎记.md) · [第一章　聚光灯](./作品/胎记/Chapter1-聚光灯.md) · [第二章　糖纸](./作品/胎记/Chapter2-糖纸.md) |
+| [脐带](https://github.com/Kawakami-Tomie/fanfic-backup/tree/work/脐带) | [第一章](./作品/脐带/【伊童】脐带.md) · [第一章 · 修订稿](./作品/脐带/【伊童】脐带（修.md) · [第二章](./作品/脐带/【伊童】脐带%2003.md) |
+| [学姐放学别走](https://github.com/Kawakami-Tomie/fanfic-backup/tree/work/学姐放学别走) | [稿本一 · 第 1 至 2 章](./作品/学姐放学别走/pp%20学姐放学别走.md) · [稿本二 · 第 1 至 4 章](./作品/学姐放学别走/pp%20学姐放学别走1.md) |
+| [下旋河流](https://github.com/Kawakami-Tomie/fanfic-backup/tree/work/下旋河流) | [阅读全文](./作品/师弟为何这样看着我/下旋河流.md) |
+| [坏孩子](https://github.com/Kawakami-Tomie/fanfic-backup/tree/work/坏孩子) | [阅读全文](./作品/师弟为何这样看着我/坏孩子.md) |
+| [无人无辜](https://github.com/Kawakami-Tomie/fanfic-backup/tree/work/无人无辜) | [阅读全文](./作品/师弟为何这样看着我/无人无辜.md) |
+| [教资](https://github.com/Kawakami-Tomie/fanfic-backup/tree/work/教资) | [第 1 至 2 章](./作品/师弟为何这样看着我/教资.md) · [第 3 章](./作品/师弟为何这样看着我/教资%20chap3.md) |
+| [短打](https://github.com/Kawakami-Tomie/fanfic-backup/tree/work/短打) | [阅读全文](./作品/短打/短打.md) |
 
 ## 捡手机与图文
 
-| 作品 | 阅读 | 网页源码 |
-| --- | --- | --- |
-| 做了海王 1 的梦男 | [01](./seadream/做了海王%201%20的梦男%2001.pdf) · [02](./seadream/做了海王1的梦男%2002.pdf) · [03](./seadream/做了海王%201%20的梦男%2003.pdf) · [图片](./seadream/) | [01](./zklmbq/seadream1.html) · [02](./zklmbq/seadream2.html) · [03](./zklmbq/seadream3.html) |
-| 生人勿近 | [图片](./生人勿近/) | [01](./zklmbq/srwj1.html) · [02](./zklmbq/srwj2.html) · [03](./zklmbq/srwj3.html) · [04](./zklmbq/srwj4.html) |
-| 师弟为何这样看着我 | [图片](./stwh/) | [stwh](./zklmbq/stwh.html) |
-| 姐姐 | [图片](./姐姐/) | [whtalk](./zklmbq/whtalk.html) |
-| 康莉 | [图片](./康莉/) | [saozi](./zklmbq/saozi.html) |
-| 批发 | [图片](./批发/) | [01](./zklmbq/chengren1.html) · [02](./zklmbq/chengren2.html) · [03](./zklmbq/chengren3.html) |
-| 后妈康荔 | [PDF](./捡手机图片/后妈康荔调教柏泉.pdf) · [图片](./捡手机图片/) | [网页文件夹](./zklmother/) · [zm69](./zklmbq/zm69.html) |
+| 作品分支 | 收录内容 |
+| --- | --- |
+| [做了海王 1 的梦男](https://github.com/Kawakami-Tomie/fanfic-backup/tree/work/做了海王1的梦男) | [PDF 01](./seadream/做了海王%201%20的梦男%2001.pdf) · [PDF 02](./seadream/做了海王1的梦男%2002.pdf) · [PDF 03](./seadream/做了海王%201%20的梦男%2003.pdf)　·　长图 × 6　·　配图 × 47　·　网页 × 3 |
+| [生人勿近](https://github.com/Kawakami-Tomie/fanfic-backup/tree/work/生人勿近) | 长图 × 22　·　网页 × 4 |
+| [师弟为何这样看着我](https://github.com/Kawakami-Tomie/fanfic-backup/tree/work/师弟为何这样看着我) | 配图 × 16　·　网页 × 1 |
+| [姐姐](https://github.com/Kawakami-Tomie/fanfic-backup/tree/work/姐姐) | 配图 × 22　·　网页 × 2 |
+| [康莉](https://github.com/Kawakami-Tomie/fanfic-backup/tree/work/康莉) | 长图 × 8　·　网页 × 1 |
+| [批发](https://github.com/Kawakami-Tomie/fanfic-backup/tree/work/批发) | 长图 × 13　·　网页 × 3 |
+| [后妈康荔](https://github.com/Kawakami-Tomie/fanfic-backup/tree/work/后妈康荔) | [PDF](./捡手机图片/后妈康荔调教柏泉.pdf)　·　截图 × 6　·　配图 × 41　·　网页 × 5 |
 
-[全部网页源码](./zklmbq/)　·　[其他图片](./图片/)
+## 总库
 
-网页源码可下载后用浏览器打开，部分图片需要联网加载。Word 存档保留首次收录时的排版，后续文字更新以 [Markdown 文稿](./作品/) 为准。
+[全部文稿](./作品/)　·　[Word 存档](./Word存档/)　·　[网页源码](./zklmbq/)　·　[其他图片](./图片/)
+
+单篇分支各自保留一份作品。后续更新以各篇分支为准，合并回主分支后总库才会同步。
